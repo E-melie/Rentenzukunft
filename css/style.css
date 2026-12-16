@@ -110,7 +110,7 @@ strong { font-weight: 700; }
 /* ---------- Hero ---------- */
 .hero { position: relative; padding: clamp(2.5rem, 2rem + 4vw, 6rem) 0 clamp(3rem, 2rem + 4vw, 5rem); overflow: hidden; isolation: isolate; }
 .hero > .wrap { position: relative; z-index: 2; }
-.hero__paint { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent); mask-image: linear-gradient(180deg, #000 70%, transparent); }
+.hero__paint { position: absolute; inset: 0; z-index: 0; background: #E9DFF5 url("../img/hero-impression.webp") center 30% / cover no-repeat; -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent); mask-image: linear-gradient(180deg, #000 70%, transparent); }
 .hero::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
   background: linear-gradient(100deg, rgba(248,245,251,.93) 0%, rgba(248,245,251,.8) 36%, rgba(248,245,251,.25) 68%, rgba(248,245,251,0) 100%); }
 @media (max-width: 860px) { .hero::after { background: linear-gradient(180deg, rgba(248,245,251,.86), rgba(248,245,251,.72) 60%, rgba(248,245,251,.4)); } }

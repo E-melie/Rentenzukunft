@@ -716,74 +716,6 @@
     if (document.fonts) document.fonts.ready.then(() => show(cur, false));
   }
 
-  /* ---------------- Impressionistischer Himmel im Einstieg ---------------- */
-  function initPainting() {
-    const cv = $("#heroPaint");
-    if (!cv || !cv.getContext) return;
-    // fester Zufall, damit das Bild bei jedem Besuch gleich aussieht
-    const rng = (seed) => () => { seed |= 0; seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
-    const SKY = ["#C9B6E8", "#B9A2E0", "#E9B9CB", "#F3D9A4", "#C3D5EC", "#DCCDF2", "#F1C9D4"];
-    const SUN = ["#F6DFA0", "#F3CF85", "#F7E6C0", "#EFB9C7"];
-    const WATER = ["#8FBDB5", "#7EA9B8", "#9C87C9", "#7C66AE", "#B6D3CC", "#A795D3", "#6F8FB4"];
-    let lastW = 0;
-    function paint() {
-      const box = cv.parentElement.getBoundingClientRect();
-      const W = Math.round(box.width), H = Math.round(box.height);
-      if (!W || !H || Math.abs(W - lastW) < 40 && cv.height) return;
-      lastW = W;
-      const dpr = Math.min(1.5, window.devicePixelRatio || 1);
-      cv.width = W * dpr; cv.height = H * dpr;
-      const ctx = cv.getContext("2d");
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const r = rng(1874);
-      const pick = (arr) => arr[Math.floor(r() * arr.length)];
-      const horizon = H * 0.58, sunX = W * 0.8, sunY = H * 0.24;
-      // Grundton
-      const g = ctx.createLinearGradient(0, 0, 0, H);
-      g.addColorStop(0, "#E6DCF5"); g.addColorStop(0.55, "#F2E3EA"); g.addColorStop(0.63, "#C9DCD8"); g.addColorStop(1, "#B7A9DA");
-      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-      const sg = ctx.createRadialGradient(sunX, sunY, 0, sunX, sunY, W * 0.35);
-      sg.addColorStop(0, "rgba(250,228,170,.9)"); sg.addColorStop(1, "rgba(250,228,170,0)");
-      ctx.fillStyle = sg; ctx.fillRect(0, 0, W, H);
-      // weiche Farbflecken als Untermalung
-      ctx.filter = "blur(18px)";
-      for (let i = 0; i < 26; i++) {
-        const x = r() * W, y = r() * H, water = y > horizon;
-        ctx.globalAlpha = 0.35;
-        ctx.fillStyle = water ? pick(WATER) : pick(SKY);
-        ctx.beginPath(); ctx.ellipse(x, y, 60 + r() * 120, 30 + r() * 60, r() * 3, 0, 7); ctx.fill();
-      }
-      ctx.filter = "none";
-      // Pinseltupfer entlang eines ruhigen Strömungsfelds
-      ctx.lineCap = "round";
-      ctx.filter = "blur(0.6px)";
-      const n = Math.min(7000, Math.round((W * H) / 150));
-      for (let i = 0; i < n; i++) {
-        const x = r() * W, y = r() * H;
-        const water = y > horizon;
-        const dSun = Math.hypot(x - sunX, (y - sunY) * 1.3) / W;
-        let col;
-        if (!water) col = dSun < 0.14 + r() * 0.06 ? pick(SUN) : pick(SKY);
-        else col = Math.abs(x - sunX) < W * (0.05 + r() * 0.04) && r() < 0.6 ? pick(SUN) : pick(WATER);
-        const flow = Math.sin(x / 170 + y / 260) * 0.55 + Math.cos(y / 95) * 0.25;
-        const ang = water ? (r() - 0.5) * 0.18 : flow + (r() - 0.5) * 0.5;
-        const len = water ? 12 + r() * 20 : 8 + r() * 12;
-        ctx.strokeStyle = col;
-        ctx.globalAlpha = 0.28 + r() * 0.35;
-        ctx.lineWidth = water ? 3 + r() * 4 : 5 + r() * 7;
-        ctx.beginPath();
-        ctx.moveTo(x - Math.cos(ang) * len / 2, y - Math.sin(ang) * len / 2);
-        ctx.quadraticCurveTo(x + (r() - 0.5) * 4, y + (r() - 0.5) * 4, x + Math.cos(ang) * len / 2, y + Math.sin(ang) * len / 2);
-        ctx.stroke();
-      }
-      ctx.filter = "none";
-      ctx.globalAlpha = 1;
-    }
-    paint();
-    let rt;
-    addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(paint, 200); });
-  }
-
   /* ---------------- Fragen & Antworten ---------------- */
   function initQA() {
     const I = window.INTERVIEW, box = $("#interview");
@@ -879,7 +811,6 @@
 
   document.addEventListener("DOMContentLoaded", () => {
     initNav();
-    initPainting();
     initHero();
     initFigures("#kennzahlen", window.KENNZAHLEN);
     initSeesaw();
