@@ -1,9 +1,9 @@
 // Umfrage zum Thema Rente – Rohdaten (eine Zeile pro befragter Person)
-// Erhebung am 16.11.2026, drei Bögen. Bogen 1: Haken = Ja, Strich = Nein.
+// Erhebung im Dezember 2026, drei Bögen. Bogen 1: Haken = Ja, Strich = Nein.
 // Felder: alter | beschaeftigt (F1) | etf (F2) | rentenalter (F3) | zuversicht (F4, Skala 1–10) | notiz (optional)
 window.UMFRAGE = {
  "titel": "Umfrage zum Thema Rente",
- "datum": "2026-11-16",
+ "datum": "2026-12",
  "n": 81,
  "hinweis": "Bogen 1: Haken = Ja, Strich = Nein. Zuversicht 0 wurde auf 1 gesetzt (Skala 1–10). „ka >70“ als 71 und „55/60“ als 57,5 gewertet.",
  "antworten": [

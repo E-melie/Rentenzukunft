@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Rente? Betrifft dich. – Die Rente einfach erklärt</title>
+  <title>Rentenzukunft – Die Rente einfach erklärt</title>
   <meta name="description" content="Wie funktioniert die Rente, was denken Jugendliche darüber und was ändert sich gerade? Eine Aufklärungsseite von Schülerinnen und Schülern – mit Umfrage, Zeitstrahl und Rechnern.">
-  <meta property="og:title" content="Rente? Betrifft dich.">
-  <meta property="og:description" content="Die Rente einfach erklärt – mit eigener Umfrage unter Jugendlichen, interaktivem Zeitstrahl und Zinseszins-Rechner.">
-  <meta name="theme-color" content="#2B44E8">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232B44E8'/%3E%3Cpath d='M6 22h20' stroke='%23FFC23D' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='13' r='4' fill='%23fff'/%3E%3C/svg%3E">
-  <link rel="preload" href="fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <meta property="og:title" content="Rentenzukunft – Die Rente einfach erklärt">
+  <meta property="og:description" content="Die Rente einfach erklärt – mit eigener Umfrage unter jungen Menschen, interaktivem Zeitstrahl, Rechner und vier Fachdossiers.">
+  <meta name="theme-color" content="#7452A8">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%237452A8'/%3E%3Ccircle cx='20' cy='12' r='5' fill='%23EDC06A'/%3E%3Cpath d='M6 21c3-2 6-2 9 0s6 2 9 0' stroke='%23C6B4E5' stroke-width='2.6' fill='none' stroke-linecap='round'/%3E%3Cpath d='M9 25.5c2.5-1.4 5-1.4 7.5 0s5 1.4 7.5 0' stroke='%238FBDB5' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/cormorant-garamond-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/figtree-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
 </head>
@@ -20,7 +20,7 @@
     <div class="wrap topbar__inner">
       <a class="brand" href="#start" aria-label="Zum Seitenanfang">
         <span class="brand__mark" aria-hidden="true"></span>
-        Rente? Betrifft dich.
+        Rentenzukunft
       </a>
       <button class="menu-toggle" aria-expanded="false" aria-controls="hauptnav">Menü</button>
       <nav id="hauptnav" class="nav" aria-label="Hauptnavigation">
@@ -28,7 +28,7 @@
         <a href="#umfrage">Umfrage</a>
         <a href="#zeitstrahl">Zeitstrahl</a>
         <a href="#rechner">Rechner</a>
-        <a href="#fruehstart">Frühstart-Rente</a>
+        <a href="#dossiers">Fachdossiers</a>
         <a href="#fragen">Interview</a>
       </nav>
     </div>
@@ -39,6 +39,7 @@
 
     <!-- ============ HERO: Lebensstrahl ============ -->
     <section class="hero" id="start">
+      <canvas class="hero__paint" id="heroPaint" aria-hidden="true"></canvas>
       <div class="wrap">
         <p class="hero__lead">Wenn du 2008 geboren bist, gehst du voraussichtlich</p>
         <h1 class="hero__title"><span id="heroPrefix">im Jahr</span> <span class="hero__year" id="heroYear">2075</span> <span>in Rente.</span></h1>
@@ -89,7 +90,7 @@
           <li><a href="#umfrage"><span class="chapter__no">2</span><strong>Umfrage</strong><span>Was junge Menschen über ihre Rente denken</span></a></li>
           <li><a href="#zeitstrahl"><span class="chapter__no">3</span><strong>Zeitstrahl</strong><span>Von 1889 bis zur Reform 2026</span></a></li>
           <li><a href="#rechner"><span class="chapter__no">4</span><strong>Rechner</strong><span>Was der Zinseszins aus kleinen Beträgen macht</span></a></li>
-          <li><a href="#fruehstart"><span class="chapter__no">5</span><strong>Frühstart-Rente</strong><span>Fakten, Positionen und unser Urteil</span></a></li>
+          <li><a href="#dossiers"><span class="chapter__no">5</span><strong>Fachdossiers</strong><span>Vier Reformen im Check, jeweils mit PDF</span></a></li>
           <li><a href="#fragen"><span class="chapter__no">6</span><strong>Interview &amp; Fragen</strong><span>Vermögensberater, häufige Fragen, Quiz</span></a></li>
         </ol>
       </div>
@@ -140,7 +141,7 @@
         <header class="section__head">
           <p class="chapter"><span class="chapter__no">2</span>Umfrage</p>
           <h2>Was denken Jugendliche über ihre Rente?</h2>
-          <p>Wir haben am 16. November 2026 <strong id="surveyN">81</strong> junge Menschen zwischen <span id="surveyAgeMin">16</span> und <span id="surveyAgeMax">21</span> Jahren befragt. Jeder Punkt unten ist eine Person. Wähle eine Frage und sieh, wie sich die Antworten verteilen.</p>
+          <p>Wir haben im Dezember 2026 <strong id="surveyN">81</strong> junge Menschen zwischen <span id="surveyAgeMin">16</span> und <span id="surveyAgeMax">21</span> Jahren befragt. Jeder Punkt unten ist eine Person. Wähle eine Frage und sieh, wie sich die Antworten verteilen.</p>
         </header>
 
         <div class="survey">
@@ -238,45 +239,16 @@
       </div>
     </section>
 
-    <!-- ============ FRÜHSTART-RENTE ============ -->
-    <section class="section section--tint" id="fruehstart">
+    <!-- ============ FACHDOSSIERS ============ -->
+    <section class="section section--tint" id="dossiers">
       <div class="wrap">
         <header class="section__head">
-          <p class="chapter"><span class="chapter__no">5</span>Frühstart-Rente</p>
-          <h2>Im Fokus: die Frühstart-Rente</h2>
-          <p>Startkapital für alle Kinder oder Förderung von Ungleichheit? Ab 2027 zahlt der Staat Kindern Geld in ein Depot. Grundlage dieses Abschnitts ist das Fachdossier von Emelie Clever (Q2), ergänzt um den Bundesratsbeschluss vom 20. November 2026.</p>
+          <p class="chapter"><span class="chapter__no">5</span>Fachdossiers</p>
+          <h2>Vier Reformen im Check</h2>
+          <p>Jede von uns hat eine Reform genau untersucht: Wie funktioniert sie, wer ist dafür, wer dagegen – und was halten wir davon? Wähle ein Thema. Das vollständige Dossier kannst du jeweils als PDF herunterladen.</p>
         </header>
-
-        <div class="figures figures--compact" id="fsFakten"></div>
-
-        <div class="fs-grid">
-          <div>
-            <h3>So funktioniert's</h3>
-            <ol class="steps" id="fsAblauf"></ol>
-          </div>
-          <div>
-            <h3>Werden es wirklich 53.000 €?</h3>
-            <p>Das Finanzministerium wirbt mit dieser Summe für 10 € im Monat. Sie hängt stark an den Annahmen.</p>
-            <div class="bars" id="fsBars"></div>
-          </div>
-        </div>
-
-        <div class="positions">
-          <h3>Wer steht wo?</h3>
-          <div class="chips" role="group" aria-label="Akteure filtern" id="posFilter">
-            <button type="button" aria-pressed="true" data-g="alle">Alle</button>
-            <button type="button" aria-pressed="false" data-g="Politik">Politik</button>
-            <button type="button" aria-pressed="false" data-g="Verbände">Verbände</button>
-            <button type="button" aria-pressed="false" data-g="Wissenschaft">Wissenschaft</button>
-          </div>
-          <div class="posmap">
-            <div class="posmap__axis" aria-hidden="true"><span>klare Kritik</span><span>gemischt</span><span>klare Zustimmung</span></div>
-            <div class="posmap__field" id="posField"></div>
-          </div>
-          <div class="posdetail" id="posDetail" aria-live="polite"></div>
-        </div>
-
-        <div class="verdict" id="fsUrteil"></div>
+        <div class="dossier-tabs" role="tablist" aria-label="Fachdossiers" id="dossierTabs"></div>
+        <article class="dossier" id="dossierPanel" role="tabpanel" tabindex="0"></article>
       </div>
     </section>
 
@@ -319,8 +291,8 @@
     <div class="wrap">
       <div class="footer__grid">
         <div>
-          <p class="brand brand--footer"><span class="brand__mark" aria-hidden="true"></span>Rente? Betrifft dich.</p>
-          <p>Ein Schulprojekt im Rahmen von econo=me 2026/27 „Rente gut, alles gut?“ – erstellt von Schülerinnen und Schülern des Sowi-Zusatzkurses (Q2).</p>
+          <p class="brand brand--footer"><span class="brand__mark" aria-hidden="true"></span>Rentenzukunft</p>
+          <p>Ein Projekt von Emelie, Frieda, Nele und Sarah aus dem Sowi-Zusatzkurs (Q2) für econo=me 2026/27 „Rente gut, alles gut?“.</p>
           <p class="note">Stand der Informationen: 16. Dezember 2026. Alle Angaben ohne Gewähr, keine Anlage- oder Rentenberatung.</p>
         </div>
         <div>
@@ -336,6 +308,7 @@
   <script src="data/umfrage.js"></script>
   <script src="data/zeitstrahl.js"></script>
   <script src="data/inhalte.js"></script>
+  <script src="data/dossiers.js"></script>
   <script src="data/interview.js"></script>
   <script src="js/main.js"></script>
 </body>

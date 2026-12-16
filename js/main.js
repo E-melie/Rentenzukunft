@@ -126,8 +126,8 @@
     const mk = (tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
     // Die Rente als Last
     const load = mk("g", {});
-    load.appendChild(mk("rect", { x: 40, y: 34, width: 440, height: 56, rx: 14, fill: "#FFC23D" }));
-    const lt = mk("text", { x: 260, y: 70, "text-anchor": "middle", "font-family": "Bricolage Grotesque, sans-serif", "font-weight": 700, "font-size": 22, fill: "#142026" });
+    load.appendChild(mk("rect", { x: 40, y: 34, width: 440, height: 56, rx: 14, fill: "#EDC06A" }));
+    const lt = mk("text", { x: 260, y: 70, "text-anchor": "middle", "font-family": "Cormorant Garamond, Georgia, serif", "font-weight": 700, "font-size": 22, fill: "#2B2340" });
     lt.textContent = "1 Rente";
     load.appendChild(lt);
     svg.appendChild(load);
@@ -135,11 +135,11 @@
     const people = [];
     for (let i = 0; i < 7; i++) {
       const g = mk("g", { class: "person-ico" });
-      g.appendChild(mk("line", { x1: -17, y1: 172, x2: -25, y2: 92, stroke: "#2B44E8", "stroke-width": 7, "stroke-linecap": "round" }));
-      g.appendChild(mk("line", { x1: 17, y1: 172, x2: 25, y2: 92, stroke: "#2B44E8", "stroke-width": 7, "stroke-linecap": "round" }));
-      g.appendChild(mk("circle", { cx: 0, cy: 138, r: 16, fill: "#2B44E8" }));
-      g.appendChild(mk("rect", { x: -20, y: 162, width: 40, height: 76, rx: 18, fill: "#2B44E8" }));
-      const t = mk("text", { x: 0, y: 270, "text-anchor": "middle", "font-size": 15, "font-weight": 700, fill: "#56656B" });
+      g.appendChild(mk("line", { x1: -17, y1: 172, x2: -25, y2: 92, stroke: "#7452A8", "stroke-width": 7, "stroke-linecap": "round" }));
+      g.appendChild(mk("line", { x1: 17, y1: 172, x2: 25, y2: 92, stroke: "#7452A8", "stroke-width": 7, "stroke-linecap": "round" }));
+      g.appendChild(mk("circle", { cx: 0, cy: 138, r: 16, fill: "#7452A8" }));
+      g.appendChild(mk("rect", { x: -20, y: 162, width: 40, height: 76, rx: 18, fill: "#7452A8" }));
+      const t = mk("text", { x: 0, y: 270, "text-anchor": "middle", "font-size": 15, "font-weight": 700, fill: "#665C77" });
       g.appendChild(t);
       g.style.transition = "transform .6s cubic-bezier(.2,.9,.25,1), opacity .4s";
       svg.appendChild(g);
@@ -183,8 +183,8 @@
     $("#surveyAgeMin").textContent = Math.min(...ages);
     $("#surveyAgeMax").textContent = Math.max(...ages);
     const COLORS = {
-      beschaeftigt: { "Ja": "#2B44E8", "Ein bisschen": "#A7B3FF", "Nein": "#B9C2BD" },
-      etf: { "Ja": "#2B44E8", "Teilweise": "#A7B3FF", "Nein": "#B9C2BD" },
+      beschaeftigt: { "Ja": "#7452A8", "Ein bisschen": "#C6B4E5", "Nein": "#C4BAD1" },
+      etf: { "Ja": "#7452A8", "Teilweise": "#C6B4E5", "Nein": "#C4BAD1" },
       none: {}
     };
     const ORDER = { beschaeftigt: ["Ja", "Ein bisschen", "Nein"], etf: ["Ja", "Teilweise", "Nein"] };
@@ -266,7 +266,7 @@
         <dt>Zuversicht</dt><dd>${num(r.zuversicht)} / 10</dd></dl>${r.notiz ? `<p class="person__note">${r.notiz}</p>` : ""}`;
     }
 
-    const colorOf = (r) => colorBy === "none" ? "#2B44E8" : COLORS[colorBy][r[colorBy]];
+    const colorOf = (r) => colorBy === "none" ? "#7452A8" : COLORS[colorBy][r[colorBy]];
 
     function legend() {
       const ul = $("#legend");
@@ -503,7 +503,7 @@
       const y = (v) => H - B - (v / maxV) * (H - T - B);
       for (let k = 0; k <= 4; k++) {
         const v = (maxV / 4) * k;
-        svg.appendChild(mk("line", { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: "#D3DAD5", "stroke-width": 1 }));
+        svg.appendChild(mk("line", { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: "#DED4E8", "stroke-width": 1 }));
         svg.appendChild(mk("text", { x: L - 8, y: y(v) + 4, "text-anchor": "end" }, v >= 1000 ? nf(v / 1000, v % 1000 ? 1 : 0) + " Tsd." : nf(v)));
       }
       const step = a1 - a0 > 30 ? 10 : 5;
@@ -511,10 +511,10 @@
         svg.appendChild(mk("text", { x: x(a), y: H - 8, "text-anchor": "middle" }, a + " J."));
       }
       const area = (key) => `M${x(a0)},${y(0)} ` + pts.map((p) => `L${x(p.age).toFixed(1)},${y(Math.max(0, p[key])).toFixed(1)}`).join(" ") + ` L${x(a1)},${y(0)} Z`;
-      svg.appendChild(mk("path", { d: area("bal"), fill: "#2B44E8" }));
-      svg.appendChild(mk("path", { d: area("paid"), fill: "#A7B3FF" }));
+      svg.appendChild(mk("path", { d: area("bal"), fill: "#7452A8" }));
+      svg.appendChild(mk("path", { d: area("paid"), fill: "#C6B4E5" }));
       const last = pts[pts.length - 1];
-      svg.appendChild(mk("circle", { cx: x(last.age), cy: y(last.bal), r: 6, fill: "#FFC23D", stroke: "#142026", "stroke-width": 2 }));
+      svg.appendChild(mk("circle", { cx: x(last.age), cy: y(last.bal), r: 6, fill: "#EDC06A", stroke: "#2B2340", "stroke-width": 2 }));
     }
 
     function render() {
@@ -559,75 +559,229 @@
     render();
   }
 
-  /* ---------------- Frühstart-Rente ---------------- */
-  function initFruehstart() {
-    const F = window.FRUEHSTART;
-    initFigures("#fsFakten", F.fakten);
-    F.ablauf.forEach((t) => $("#fsAblauf").appendChild(h("li", {}, `<span>${t}</span>`)));
-    const max = Math.max(...F.szenarien.map((s) => s.wert));
-    const bars = $("#fsBars");
-    F.szenarien.forEach((s) => bars.appendChild(h("div", { class: "bar" },
-      `<div class="bar__head"><b>${s.label}</b><span>${euro(s.wert)}</span></div>
-       <div class="bar__track"><div class="bar__fill" data-w="${(s.wert / max) * 100}"></div></div><small>${s.detail}</small>`)));
-    const io = new IntersectionObserver((es) => {
-      if (es.some((e) => e.isIntersecting)) { $$(".bar__fill", bars).forEach((f) => (f.style.width = f.dataset.w + "%")); io.disconnect(); }
-    }, { threshold: 0.4 });
-    io.observe(bars);
+  /* ---------------- Fachdossiers ---------------- */
+  function initDossiers() {
+    const D = window.DOSSIERS, tabsEl = $("#dossierTabs"), panel = $("#dossierPanel");
+    const HALT = { "-2": "klare Kritik", "-1": "eher kritisch", "0": "gemischt", "1": "eher dafür", "2": "klare Zustimmung" };
+    let cur = 0, cleanup = null;
 
-    // Positionslandkarte
-    const SHORT = { "SPD (Michael Thews)": "SPD", "Die Linke": "Linke", "Deutsche Kreditwirtschaft": "Kreditwirtschaft", "Versicherungswirtschaft (GDV)": "GDV", "Verbraucherzentrale Bundesverband": "Verbraucherzentrale", "Bund der Versicherten": "Bund der Versicherten", "Ulrike Malmendier (UC Berkeley)": "Malmendier", "Anja Bonfig & Harald Hantke": "Bonfig & Hantke" };
-    const field = $("#posField"), detail = $("#posDetail");
-    const pills = F.positionen.map((p, i) => {
-      const b = h("button", { class: "pos", type: "button", "aria-pressed": "false" }, SHORT[p.akteur] || p.akteur);
-      b.addEventListener("click", () => show(i));
-      field.appendChild(b);
+    const tabs = D.map((d, i) => {
+      const b = h("button", { class: "dossier-tab", role: "tab", type: "button", id: "dtab-" + d.id, "aria-controls": "dossierPanel", "aria-selected": "false", tabindex: "-1" },
+        `<span class="dossier-tab__no">${i + 1}</span><span class="dossier-tab__title">${d.titel}</span><span class="dossier-tab__by">${d.autorin || "Fachdossier"}</span>`);
+      b.addEventListener("click", () => show(i, false));
+      b.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+          e.preventDefault();
+          show((i + (e.key === "ArrowRight" ? 1 : -1) + D.length) % D.length, true);
+        }
+      });
+      tabsEl.appendChild(b);
       return b;
     });
-    const HALT = { "-2": "klare Kritik", "-1": "eher kritisch", "1": "eher dafür", "2": "klare Zustimmung" };
-    function show(i) {
-      const p = F.positionen[i];
-      pills.forEach((b, j) => b.setAttribute("aria-pressed", j === i));
-      detail.innerHTML = `<b>${p.akteur}</b><p><em>${p.gruppe}, ${HALT[p.haltung]}.</em> ${p.text}</p>`;
-      detail.style.borderLeftColor = p.haltung > 0 ? "var(--good)" : "var(--bad)";
-    }
-    function place() {
-      const W = field.clientWidth, rowH = 42;
-      const rowsEnd = [];
-      const order = F.positionen.map((p, i) => ({ p, i })).sort((a, b) => a.p.haltung - b.p.haltung);
-      const placed = [];
-      order.forEach(({ p, i }) => {
-        const el = pills[i], w = el.offsetWidth;
-        let cx = 0.06 * W + ((p.haltung + 2) / 4) * 0.88 * W;
-        cx = Math.max(w / 2, Math.min(W - w / 2, cx));
-        const l = cx - w / 2, r = cx + w / 2;
-        let row = 0;
-        while (placed.some((q) => q.row === row && !(r + 8 < q.l || l - 8 > q.r))) row++;
-        placed.push({ row, l, r });
-        el.style.left = cx + "px";
-        el.style.top = row * rowH + "px";
-        rowsEnd[row] = true;
-      });
-      field.style.height = Math.max(1, rowsEnd.length) * rowH + "px";
-    }
-    $$("#posFilter button").forEach((b) => b.addEventListener("click", () => {
-      $$("#posFilter button").forEach((x) => x.setAttribute("aria-pressed", x === b));
-      const g = b.dataset.g;
-      pills.forEach((el, i) => el.classList.toggle("is-dim", g !== "alle" && F.positionen[i].gruppe !== g));
-    }));
-    place();
-    show(0);
-    let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(place, 120); });
-    if (document.fonts) document.fonts.ready.then(place);
 
-    const U = F.urteil;
-    $("#fsUrteil").innerHTML = `
-      <h3>Unser Urteil</h3>
-      <p class="verdict__by">aus dem Fachdossier von ${U.autorin}</p>
-      <div class="verdict__cols">
-        <div class="verdict__pro"><h4>Das spricht dafür</h4><ul>${U.pro.map((x) => `<li>${x}</li>`).join("")}</ul></div>
-        <div class="verdict__con"><h4>Das spricht dagegen</h4><ul>${U.contra.map((x) => `<li>${x}</li>`).join("")}</ul></div>
-      </div>
-      <p class="verdict__fazit">${U.fazit}</p>`;
+    function grafik(g) {
+      if (!g) return "";
+      let body = "";
+      if (g.typ === "balken") {
+        const max = Math.max(...g.eintraege.map((e) => e.wert));
+        body = `<div class="bars">${g.eintraege.map((e) => `
+          <div class="bar"><div class="bar__head"><b>${e.label}</b><span>${e.anzeige}</span></div>
+          <div class="bar__track"><div class="bar__fill" data-w="${(e.wert / max) * 100}"></div></div><small>${e.detail}</small></div>`).join("")}</div>`;
+      } else if (g.typ === "aufteilung") {
+        const cells = Array.from({ length: g.arbeit + g.rente }, (_, k) => `<span class="split__cell ${k < g.arbeit ? "split__cell--work" : "split__cell--rent"}">${k + 1}</span>`).join("");
+        body = `<div class="split" role="img" aria-label="${g.arbeit} Monate länger arbeiten, ${g.rente} Monate länger Rente">${cells}</div>
+          <div class="split__legend"><span><i class="split__cell--work"></i>${g.arbeit} Monate länger arbeiten</span><span><i class="split__cell--rent"></i>${g.rente} Monate länger Rente</span></div>`;
+      } else if (g.typ === "zulage") {
+        body = `<label class="slider"><span>Eigenbeitrag pro Monat <output id="zOut">30 €</output></span><input type="range" id="zIn" min="10" max="300" step="5" value="30"></label>
+          <dl class="zulage"><div><dt>Du zahlst im Jahr</dt><dd id="zEigen">–</dd></div><div><dt>Der Staat legt drauf</dt><dd id="zStaat">–</dd></div><div><dt>Zusammen</dt><dd id="zSumme">–</dd></div></dl>
+          <p class="note" id="zNote"></p>`;
+      }
+      return `<div class="dossier__visual"><h4>${g.titel}</h4><p>${g.text}</p>${body}${g.notiz ? `<p class="note">${g.notiz}</p>` : ""}</div>`;
+    }
+
+    function urteil(u, d) {
+      const cols = u.kriterien
+        ? `<div class="criteria">${u.kriterien.map((k) => `<div class="criterion"><h5>${k.name}</h5><p class="criterion__rating">${k.bewertung}</p><p>${k.text}</p></div>`).join("")}</div>`
+        : `<div class="verdict__cols">
+            <div class="verdict__pro"><h4>Das spricht dafür</h4><ul>${u.pro.map((x) => `<li>${x}</li>`).join("")}</ul></div>
+            <div class="verdict__con"><h4>Das spricht dagegen</h4><ul>${u.contra.map((x) => `<li>${x}</li>`).join("")}</ul></div>
+          </div>`;
+      return `<div class="verdict"><h4 class="verdict__title">Unser Urteil</h4><p class="verdict__by">${d.autorin ? "von " + d.autorin : "aus dem Fachdossier"}</p>${cols}<p class="verdict__fazit">${u.fazit}</p></div>`;
+    }
+
+    function show(i, focus) {
+      cur = i;
+      if (cleanup) { cleanup(); cleanup = null; }
+      const d = D[i];
+      tabs.forEach((b, j) => { b.setAttribute("aria-selected", j === i); b.tabIndex = j === i ? 0 : -1; });
+      if (focus) tabs[i].focus();
+      panel.setAttribute("aria-labelledby", "dtab-" + d.id);
+      panel.innerHTML = `
+        <header class="dossier__head">
+          <div>
+            <p class="dossier__status">${d.status}</p>
+            <h3>${d.titel}</h3>
+            <p class="dossier__frage">${d.frage}</p>
+            <p class="dossier__kurz">${d.kurz}</p>
+          </div>
+          <div class="dossier__download">
+            <a class="btn btn--download" href="${d.pdf.datei}" download>Dossier als PDF herunterladen</a>
+            <p>${d.autorin ? d.autorin + ", " : ""}Stand ${d.stand}<br>PDF, ${d.pdf.groesse}</p>
+          </div>
+        </header>
+        <div class="figures figures--compact">${d.fakten.map((k) => `<div><p class="figures__val">${k.wert}</p><p class="figures__lbl">${k.label}</p></div>`).join("")}</div>
+        <div class="fs-grid">
+          <div><h4>So funktioniert's</h4><ol class="steps">${d.ablauf.map((t) => `<li><span>${t}</span></li>`).join("")}</ol></div>
+          ${grafik(d.grafik)}
+        </div>
+        <div class="positions">
+          <h4>Wer steht wo?</h4>
+          <div class="chips" role="group" aria-label="Akteure filtern">
+            ${["alle", "Politik", "Verbände", "Wissenschaft"].map((g, k) => `<button type="button" aria-pressed="${k === 0}" data-g="${g}">${g === "alle" ? "Alle" : g}</button>`).join("")}
+          </div>
+          <div class="posmap">
+            <div class="posmap__axis" aria-hidden="true"><span>klare Kritik</span><span>gemischt</span><span>klare Zustimmung</span></div>
+            <div class="posmap__field"></div>
+          </div>
+          <div class="posdetail" aria-live="polite"></div>
+        </div>
+        ${urteil(d.urteil, d)}`;
+
+      // Balken animieren
+      requestAnimationFrame(() => requestAnimationFrame(() => $$(".bar__fill", panel).forEach((f) => (f.style.width = f.dataset.w + "%"))));
+
+      // Zulagen-Rechner (Altersvorsorgedepot)
+      const zIn = $("#zIn", panel);
+      if (zIn) {
+        const calcZ = () => {
+          const m = +zIn.value, jahr = m * 12;
+          const staat = Math.min(jahr, 360) * 0.5 + Math.max(0, Math.min(jahr, 1800) - 360) * 0.25;
+          $("#zOut", panel).textContent = m + " €";
+          $("#zEigen", panel).textContent = euro(jahr);
+          $("#zStaat", panel).textContent = "+" + euro(staat);
+          $("#zSumme", panel).textContent = euro(jahr + staat);
+          $("#zNote", panel).textContent = jahr >= 1800
+            ? "Ab 150 € im Monat ist die volle Grundzulage von 540 € erreicht – mehr Förderung gibt es nicht."
+            : `Pro eingezahltem Euro gibt der Staat im Schnitt ${nf((staat / jahr) * 100)} Cent dazu. Unter 25? Dann kommen einmalig 200 € Bonus hinzu.`;
+        };
+        zIn.addEventListener("input", calcZ);
+        calcZ();
+      }
+
+      // Positionslandkarte
+      const field = $(".posmap__field", panel), detail = $(".posdetail", panel);
+      const pills = d.positionen.map((p, k) => {
+        const b = h("button", { class: "pos", type: "button", "aria-pressed": "false" }, p.kurz || p.akteur);
+        b.addEventListener("click", () => pick(k));
+        field.appendChild(b);
+        return b;
+      });
+      function pick(k) {
+        const p = d.positionen[k];
+        pills.forEach((b, j) => b.setAttribute("aria-pressed", j === k));
+        detail.innerHTML = `<b>${p.akteur}</b><p><em>${p.gruppe}, ${HALT[p.haltung]}.</em> ${p.text}</p>`;
+        detail.style.borderLeftColor = p.haltung > 0 ? "var(--good)" : p.haltung < 0 ? "var(--bad)" : "var(--accent-soft)";
+      }
+      function place() {
+        const W = field.clientWidth, rowH = 42, placed = [];
+        let rowsN = 1;
+        d.positionen.map((p, k) => ({ p, k })).sort((a, b) => a.p.haltung - b.p.haltung).forEach(({ p, k }) => {
+          const el = pills[k], w = el.offsetWidth;
+          let cx = 0.06 * W + ((p.haltung + 2) / 4) * 0.88 * W;
+          cx = Math.max(w / 2, Math.min(W - w / 2, cx));
+          const l = cx - w / 2, r = cx + w / 2;
+          let row = 0;
+          while (placed.some((q) => q.row === row && !(r + 8 < q.l || l - 8 > q.r))) row++;
+          placed.push({ row, l, r });
+          rowsN = Math.max(rowsN, row + 1);
+          el.style.left = cx + "px";
+          el.style.top = row * rowH + "px";
+        });
+        field.style.height = rowsN * rowH + "px";
+      }
+      $$(".chips button", panel).forEach((b) => b.addEventListener("click", () => {
+        $$(".chips button", panel).forEach((x) => x.setAttribute("aria-pressed", x === b));
+        const g = b.dataset.g;
+        pills.forEach((el, k) => el.classList.toggle("is-dim", g !== "alle" && d.positionen[k].gruppe !== g));
+      }));
+      place();
+      pick(0);
+      let rt;
+      const onResize = () => { clearTimeout(rt); rt = setTimeout(place, 120); };
+      addEventListener("resize", onResize);
+      cleanup = () => removeEventListener("resize", onResize);
+      if (!reduceMotion) { panel.classList.remove("is-entering"); void panel.offsetWidth; panel.classList.add("is-entering"); }
+    }
+    show(0, false);
+    if (document.fonts) document.fonts.ready.then(() => show(cur, false));
+  }
+
+  /* ---------------- Impressionistischer Himmel im Einstieg ---------------- */
+  function initPainting() {
+    const cv = $("#heroPaint");
+    if (!cv || !cv.getContext) return;
+    // fester Zufall, damit das Bild bei jedem Besuch gleich aussieht
+    const rng = (seed) => () => { seed |= 0; seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    const SKY = ["#C9B6E8", "#B9A2E0", "#E9B9CB", "#F3D9A4", "#C3D5EC", "#DCCDF2", "#F1C9D4"];
+    const SUN = ["#F6DFA0", "#F3CF85", "#F7E6C0", "#EFB9C7"];
+    const WATER = ["#8FBDB5", "#7EA9B8", "#9C87C9", "#7C66AE", "#B6D3CC", "#A795D3", "#6F8FB4"];
+    let lastW = 0;
+    function paint() {
+      const box = cv.parentElement.getBoundingClientRect();
+      const W = Math.round(box.width), H = Math.round(box.height);
+      if (!W || !H || Math.abs(W - lastW) < 40 && cv.height) return;
+      lastW = W;
+      const dpr = Math.min(1.5, window.devicePixelRatio || 1);
+      cv.width = W * dpr; cv.height = H * dpr;
+      const ctx = cv.getContext("2d");
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const r = rng(1874);
+      const pick = (arr) => arr[Math.floor(r() * arr.length)];
+      const horizon = H * 0.58, sunX = W * 0.8, sunY = H * 0.24;
+      // Grundton
+      const g = ctx.createLinearGradient(0, 0, 0, H);
+      g.addColorStop(0, "#E6DCF5"); g.addColorStop(0.55, "#F2E3EA"); g.addColorStop(0.63, "#C9DCD8"); g.addColorStop(1, "#B7A9DA");
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      const sg = ctx.createRadialGradient(sunX, sunY, 0, sunX, sunY, W * 0.35);
+      sg.addColorStop(0, "rgba(250,228,170,.9)"); sg.addColorStop(1, "rgba(250,228,170,0)");
+      ctx.fillStyle = sg; ctx.fillRect(0, 0, W, H);
+      // weiche Farbflecken als Untermalung
+      ctx.filter = "blur(18px)";
+      for (let i = 0; i < 26; i++) {
+        const x = r() * W, y = r() * H, water = y > horizon;
+        ctx.globalAlpha = 0.35;
+        ctx.fillStyle = water ? pick(WATER) : pick(SKY);
+        ctx.beginPath(); ctx.ellipse(x, y, 60 + r() * 120, 30 + r() * 60, r() * 3, 0, 7); ctx.fill();
+      }
+      ctx.filter = "none";
+      // Pinseltupfer entlang eines ruhigen Strömungsfelds
+      ctx.lineCap = "round";
+      ctx.filter = "blur(0.6px)";
+      const n = Math.min(7000, Math.round((W * H) / 150));
+      for (let i = 0; i < n; i++) {
+        const x = r() * W, y = r() * H;
+        const water = y > horizon;
+        const dSun = Math.hypot(x - sunX, (y - sunY) * 1.3) / W;
+        let col;
+        if (!water) col = dSun < 0.14 + r() * 0.06 ? pick(SUN) : pick(SKY);
+        else col = Math.abs(x - sunX) < W * (0.05 + r() * 0.04) && r() < 0.6 ? pick(SUN) : pick(WATER);
+        const flow = Math.sin(x / 170 + y / 260) * 0.55 + Math.cos(y / 95) * 0.25;
+        const ang = water ? (r() - 0.5) * 0.18 : flow + (r() - 0.5) * 0.5;
+        const len = water ? 12 + r() * 20 : 8 + r() * 12;
+        ctx.strokeStyle = col;
+        ctx.globalAlpha = 0.28 + r() * 0.35;
+        ctx.lineWidth = water ? 3 + r() * 4 : 5 + r() * 7;
+        ctx.beginPath();
+        ctx.moveTo(x - Math.cos(ang) * len / 2, y - Math.sin(ang) * len / 2);
+        ctx.quadraticCurveTo(x + (r() - 0.5) * 4, y + (r() - 0.5) * 4, x + Math.cos(ang) * len / 2, y + Math.sin(ang) * len / 2);
+        ctx.stroke();
+      }
+      ctx.filter = "none";
+      ctx.globalAlpha = 1;
+    }
+    paint();
+    let rt;
+    addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(paint, 200); });
   }
 
   /* ---------------- Fragen & Antworten ---------------- */
@@ -725,13 +879,14 @@
 
   document.addEventListener("DOMContentLoaded", () => {
     initNav();
+    initPainting();
     initHero();
     initFigures("#kennzahlen", window.KENNZAHLEN);
     initSeesaw();
     initSurvey();
     initTimeline();
     initCalc();
-    initFruehstart();
+    initDossiers();
     initQA();
     initQuiz();
     initSources();
