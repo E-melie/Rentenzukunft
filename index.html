@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rente? Betrifft dich. – Die Rente einfach erklärt</title>
+  <meta name="description" content="Wie funktioniert die Rente, was denken Jugendliche darüber und was ändert sich gerade? Eine Aufklärungsseite von Schülerinnen und Schülern – mit Umfrage, Zeitstrahl und Rechnern.">
+  <meta property="og:title" content="Rente? Betrifft dich.">
+  <meta property="og:description" content="Die Rente einfach erklärt – mit eigener Umfrage unter Jugendlichen, interaktivem Zeitstrahl und Zinseszins-Rechner.">
+  <meta name="theme-color" content="#2B44E8">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232B44E8'/%3E%3Cpath d='M6 22h20' stroke='%23FFC23D' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='13' r='4' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/figtree-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+  <header class="topbar" id="topbar">
+    <div class="wrap topbar__inner">
+      <a class="brand" href="#start" aria-label="Zum Seitenanfang">
+        <span class="brand__mark" aria-hidden="true"></span>
+        Rente? Betrifft dich.
+      </a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="hauptnav">Menü</button>
+      <nav id="hauptnav" class="nav" aria-label="Hauptnavigation">
+        <a href="#grundlagen">Grundlagen</a>
+        <a href="#umfrage">Umfrage</a>
+        <a href="#zeitstrahl">Zeitstrahl</a>
+        <a href="#rechner">Rechner</a>
+        <a href="#fruehstart">Frühstart-Rente</a>
+        <a href="#fragen">Interview</a>
+      </nav>
+    </div>
+    <div class="progress" aria-hidden="true"><span id="progress"></span></div>
+  </header>
+
+  <main id="inhalt">
+
+    <!-- ============ HERO: Lebensstrahl ============ -->
+    <section class="hero" id="start">
+      <div class="wrap">
+        <p class="hero__lead">Wenn du 2008 geboren bist, gehst du voraussichtlich</p>
+        <h1 class="hero__title"><span id="heroPrefix">im Jahr</span> <span class="hero__year" id="heroYear">2075</span> <span>in Rente.</span></h1>
+        <p class="hero__sub">Klingt weit weg. Aber wie viel Rente du bekommst und wie lange du arbeitest, wird gerade jetzt entschieden. Probier aus, was das für dich heißt.</p>
+
+        <div class="lifeline" id="lifeline">
+          <div class="lifeline__controls">
+            <label class="field">
+              <span>Dein Geburtsjahr</span>
+              <span class="stepper">
+                <button type="button" data-step="-1" aria-label="Ein Jahr früher">−</button>
+                <input id="birthYear" type="number" inputmode="numeric" min="1950" max="2020" value="2008">
+                <button type="button" data-step="1" aria-label="Ein Jahr später">+</button>
+              </span>
+            </label>
+            <div class="seg" role="radiogroup" aria-label="Rechengrundlage">
+              <button role="radio" aria-checked="true" data-law="heute">Heutiges Recht</button>
+              <button role="radio" aria-checked="false" data-law="reform">Reformplan 2026</button>
+            </div>
+          </div>
+
+          <div class="lifeline__track" aria-hidden="true">
+            <div class="lifeline__seg lifeline__seg--youth" id="segYouth"></div>
+            <div class="lifeline__seg lifeline__seg--work" id="segWork"></div>
+            <div class="lifeline__seg lifeline__seg--rent" id="segRent"></div>
+            <div class="lifeline__now" id="nowMarker"><span>heute</span></div>
+          </div>
+          <div class="lifeline__scale" aria-hidden="true">
+            <span style="left:0%">0</span><span style="left:22.22%">20</span><span style="left:44.44%">40</span><span style="left:66.66%">60</span><span style="left:88.88%">80</span>
+          </div>
+
+          <dl class="lifeline__facts" aria-live="polite">
+            <div><dt>Rentenalter</dt><dd id="factAge">67</dd></div>
+            <div><dt>Jahre bis zur Rente</dt><dd id="factLeft">49</dd></div>
+            <div><dt>Jahre Beiträge zahlen<small> (ab 20)</small></dt><dd id="factWork">47</dd></div>
+          </dl>
+          <p class="note" id="lawNote"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ÜBERSICHT ============ -->
+    <nav class="overview" aria-label="Kapitelübersicht">
+      <div class="wrap">
+        <h2 class="overview__title">Auf dieser Seite</h2>
+        <ol class="overview__list">
+          <li><a href="#grundlagen"><span class="chapter__no">1</span><strong>Grundlagen</strong><span>Generationenvertrag, Kennzahlen, drei Säulen</span></a></li>
+          <li><a href="#umfrage"><span class="chapter__no">2</span><strong>Umfrage</strong><span>Was junge Menschen über ihre Rente denken</span></a></li>
+          <li><a href="#zeitstrahl"><span class="chapter__no">3</span><strong>Zeitstrahl</strong><span>Von 1889 bis zur Reform 2026</span></a></li>
+          <li><a href="#rechner"><span class="chapter__no">4</span><strong>Rechner</strong><span>Was der Zinseszins aus kleinen Beträgen macht</span></a></li>
+          <li><a href="#fruehstart"><span class="chapter__no">5</span><strong>Frühstart-Rente</strong><span>Fakten, Positionen und unser Urteil</span></a></li>
+          <li><a href="#fragen"><span class="chapter__no">6</span><strong>Interview &amp; Fragen</strong><span>Vermögensberater, häufige Fragen, Quiz</span></a></li>
+        </ol>
+      </div>
+    </nav>
+
+    <!-- ============ GRUNDLAGEN ============ -->
+    <section class="section" id="grundlagen">
+      <div class="wrap">
+        <header class="section__head">
+          <p class="chapter"><span class="chapter__no">1</span>Grundlagen</p>
+          <h2>So funktioniert die Rente</h2>
+          <p>Die gesetzliche Rente ist ein Versprechen zwischen den Generationen: Wer heute arbeitet, bezahlt die Renten von heute – und hofft, dass die nächste Generation das später für ihn tut.</p>
+        </header>
+
+        <div class="figures" id="kennzahlen"></div>
+
+        <div class="seesaw-block">
+          <div class="seesaw-block__text">
+            <h3>Der Generationenvertrag gerät aus dem Gleichgewicht</h3>
+            <p>Das Umlageverfahren funktioniert, solange viele Beitragszahlende auf wenige Rentner kommen. Weil wir länger leben und weniger Kinder geboren werden, kippt das Verhältnis. Zieh am Regler und sieh, wie viele Menschen eine Rente tragen.</p>
+            <label class="range-label" for="demoSlider">Jahr: <strong id="demoYear">1962</strong></label>
+            <input type="range" id="demoSlider" min="0" max="4" step="1" value="0" aria-describedby="demoNote">
+            <div class="ticks" id="demoTicks"></div>
+            <p class="note" id="demoNote"></p>
+          </div>
+          <figure class="seesaw" aria-label="Beitragszahlende pro Altersrentner">
+            <svg viewBox="0 0 520 300" id="seesawSvg" role="img" aria-labelledby="seesawTitle">
+              <title id="seesawTitle">Waage aus Beitragszahlenden und einem Rentner</title>
+            </svg>
+            <figcaption><strong id="demoValue">6,0</strong> Beitragszahlende pro Altersrentner</figcaption>
+          </figure>
+        </div>
+
+        <div class="pillars">
+          <h3>Drei Säulen fürs Alter</h3>
+          <ol class="pillars__list">
+            <li><strong>Gesetzliche Rente</strong><span>Pflicht für Beschäftigte. 18,6 % vom Bruttolohn, je zur Hälfte von dir und deinem Arbeitgeber. Umlageverfahren.</span></li>
+            <li><strong>Betriebliche Vorsorge</strong><span>Über deinen Arbeitgeber, oft mit Zuschuss. Ein Teil vom Lohn fließt steuer- und abgabenbegünstigt in einen Vertrag.</span></li>
+            <li><strong>Private Vorsorge</strong><span>Selbst sparen, z. B. mit einem ETF-Sparplan oder ab 2027 mit dem staatlich geförderten Altersvorsorgedepot.</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ UMFRAGE ============ -->
+    <section class="section section--survey" id="umfrage">
+      <div class="wrap">
+        <header class="section__head">
+          <p class="chapter"><span class="chapter__no">2</span>Umfrage</p>
+          <h2>Was denken Jugendliche über ihre Rente?</h2>
+          <p>Wir haben am 16. November 2026 <strong id="surveyN">81</strong> junge Menschen zwischen <span id="surveyAgeMin">16</span> und <span id="surveyAgeMax">21</span> Jahren befragt. Jeder Punkt unten ist eine Person. Wähle eine Frage und sieh, wie sich die Antworten verteilen.</p>
+        </header>
+
+        <div class="survey">
+          <div class="survey__tabs" role="tablist" aria-label="Umfragefragen">
+            <button role="tab" aria-selected="true" data-mode="zuversicht" id="tab-zuversicht">Zuversicht</button>
+            <button role="tab" aria-selected="false" data-mode="rentenalter" id="tab-rentenalter">Erwartetes Rentenalter</button>
+            <button role="tab" aria-selected="false" data-mode="beschaeftigt" id="tab-beschaeftigt">Mit Rente beschäftigt?</button>
+            <button role="tab" aria-selected="false" data-mode="etf" id="tab-etf">ETFs &amp; Aktien bekannt?</button>
+          </div>
+
+          <div class="survey__body">
+            <div class="survey__chart">
+              <p class="survey__q" id="surveyQ"></p>
+              <div class="dots" id="dots" role="group" aria-label="Antworten der Befragten"></div>
+              <div class="survey__legend">
+                <label for="colorBy">Färben nach</label>
+                <select id="colorBy">
+                  <option value="beschaeftigt">Beschäftigung mit Rente</option>
+                  <option value="etf">Wissen über ETFs</option>
+                  <option value="none">einfarbig</option>
+                </select>
+                <ul id="legend"></ul>
+              </div>
+            </div>
+            <aside class="survey__insight" aria-live="polite">
+              <p class="insight__big" id="insightBig"></p>
+              <p class="insight__label" id="insightLabel"></p>
+              <p id="insightText"></p>
+              <div class="person" id="person" hidden></div>
+            </aside>
+          </div>
+        </div>
+
+        <div class="findings">
+          <h3>Was uns aufgefallen ist</h3>
+          <div class="findings__grid" id="findings"></div>
+          <p class="note">Unsere Umfrage ist nicht repräsentativ: Befragt wurden junge Menschen aus unserem Umfeld, die Antworten haben wir selbst eingetragen. Auf einem Bogen stehen Häkchen für „Ja“ und Striche für „Nein“. Die Angabe 0 bei der Zuversicht haben wir als 1 gewertet, weil die Skala bei 1 beginnt; „über 70“ als 71 und „55/60“ als 57,5. <a href="data/umfrage.csv" download>Rohdaten als CSV herunterladen</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ZEITSTRAHL ============ -->
+    <section class="section section--dark" id="zeitstrahl">
+      <div class="wrap">
+        <header class="section__head">
+          <p class="chapter"><span class="chapter__no">3</span>Zeitstrahl</p>
+          <h2>137 Jahre Rente in Stationen</h2>
+          <p>Von Bismarcks Rente mit 70 bis zur Reform, über die gerade verhandelt wird. Wähle eine Station oder blättere mit den Pfeiltasten.</p>
+        </header>
+        <div class="timeline">
+          <div class="timeline__rail" id="rail" role="tablist" aria-label="Stationen der Rentengeschichte"></div>
+          <div class="timeline__nav">
+            <button type="button" id="tlPrev" aria-label="Vorherige Station">Zurück</button>
+            <span id="tlCount">1 / 8</span>
+            <button type="button" id="tlNext" aria-label="Nächste Station">Weiter</button>
+          </div>
+          <article class="timeline__panel" id="tlPanel" role="tabpanel" tabindex="0"></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ RECHNER ============ -->
+    <section class="section" id="rechner">
+      <div class="wrap">
+        <header class="section__head">
+          <p class="chapter"><span class="chapter__no">4</span>Rechner</p>
+          <h2>Was aus kleinen Beträgen werden kann</h2>
+          <p>Bei privater Vorsorge arbeitet die Zeit für dich: Erträge bringen selbst wieder Erträge – der Zinseszins. Stell ein, wie viel du sparst und ab wann.</p>
+        </header>
+
+        <div class="calc">
+          <form class="calc__inputs" id="calcForm" onsubmit="return false">
+            <div class="presets" role="group" aria-label="Beispiele">
+              <button type="button" data-preset="frueh">Frühstart-Rente</button>
+              <button type="button" data-preset="azubi">50 € ab 18</button>
+              <button type="button" data-preset="spaet">50 € ab 30</button>
+            </div>
+            <label class="slider"><span>Sparrate pro Monat <output id="oRate">50 €</output></span><input type="range" id="iRate" min="10" max="500" step="10" value="50"></label>
+            <label class="slider"><span>Start mit <output id="oStart">18 Jahren</output></span><input type="range" id="iStart" min="6" max="50" step="1" value="18"></label>
+            <label class="slider"><span>Einzahlen bis <output id="oStop">67 Jahre</output></span><input type="range" id="iStop" min="7" max="67" step="1" value="67"></label>
+            <label class="slider"><span>Rendite pro Jahr <output id="oRet">5 %</output></span><input type="range" id="iRet" min="0" max="9" step="0.5" value="5"></label>
+            <label class="check"><input type="checkbox" id="iInfl"> In heutiger Kaufkraft zeigen (2 % Inflation)</label>
+            <p class="note">Rechnung bis zum 67. Geburtstag, Kosten und Steuern nicht berücksichtigt. Aktienkurse schwanken – vergangene Renditen sind keine Garantie. Keine Anlageberatung.</p>
+          </form>
+          <div class="calc__out">
+            <div class="calc__result">
+              <p>Mit 67 hättest du</p>
+              <p class="calc__total" id="cTotal">–</p>
+              <p class="calc__split"><span class="sw sw--paid"></span>eingezahlt <strong id="cPaid">–</strong> <span class="sw sw--gain"></span>Erträge <strong id="cGain">–</strong></p>
+            </div>
+            <svg class="calc__chart" id="calcChart" viewBox="0 0 640 300" role="img" aria-label="Wachstum des Depots nach Alter"></svg>
+            <p class="calc__compare" id="cCompare"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FRÜHSTART-RENTE ============ -->
+    <section class="section section--tint" id="fruehstart">
+      <div class="wrap">
+        <header class="section__head">
+          <p class="chapter"><span class="chapter__no">5</span>Frühstart-Rente</p>
+          <h2>Im Fokus: die Frühstart-Rente</h2>
+          <p>Startkapital für alle Kinder oder Förderung von Ungleichheit? Ab 2027 zahlt der Staat Kindern Geld in ein Depot. Grundlage dieses Abschnitts ist das Fachdossier von Emelie Clever (Q2), ergänzt um den Bundesratsbeschluss vom 20. November 2026.</p>
+        </header>
+
+        <div class="figures figures--compact" id="fsFakten"></div>
+
+        <div class="fs-grid">
+          <div>
+            <h3>So funktioniert's</h3>
+            <ol class="steps" id="fsAblauf"></ol>
+          </div>
+          <div>
+            <h3>Werden es wirklich 53.000 €?</h3>
+            <p>Das Finanzministerium wirbt mit dieser Summe für 10 € im Monat. Sie hängt stark an den Annahmen.</p>
+            <div class="bars" id="fsBars"></div>
+          </div>
+        </div>
+
+        <div class="positions">
+          <h3>Wer steht wo?</h3>
+          <div class="chips" role="group" aria-label="Akteure filtern" id="posFilter">
+            <button type="button" aria-pressed="true" data-g="alle">Alle</button>
+            <button type="button" aria-pressed="false" data-g="Politik">Politik</button>
+            <button type="button" aria-pressed="false" data-g="Verbände">Verbände</button>
+            <button type="button" aria-pressed="false" data-g="Wissenschaft">Wissenschaft</button>
+          </div>
+          <div class="posmap">
+            <div class="posmap__axis" aria-hidden="true"><span>klare Kritik</span><span>gemischt</span><span>klare Zustimmung</span></div>
+            <div class="posmap__field" id="posField"></div>
+          </div>
+          <div class="posdetail" id="posDetail" aria-live="polite"></div>
+        </div>
+
+        <div class="verdict" id="fsUrteil"></div>
+      </div>
+    </section>
+
+    <!-- ============ FRAGEN ============ -->
+    <section class="section" id="fragen">
+      <div class="wrap">
+        <header class="section__head">
+          <p class="chapter"><span class="chapter__no">6</span>Interview &amp; Fragen</p>
+          <h2>Interview, Fragen und Quiz</h2>
+          <p>Ein Vermögensberater beantwortet unsere Fragen zur Altersvorsorge. Danach: die Fragen, die uns bei der Recherche am häufigsten begegnet sind – und ein kurzes Quiz.</p>
+        </header>
+
+        <div class="interview" id="interview"></div>
+
+        <div class="faq-block">
+          <div class="faq-block__head">
+            <h3>Häufige Fragen</h3>
+            <label class="search">
+              <span class="visually-hidden">Fragen durchsuchen</span>
+              <input type="search" id="faqSearch" placeholder="Fragen durchsuchen, z. B. „ETF“ oder „Minijob“">
+            </label>
+          </div>
+          <div id="faqList"></div>
+          <p class="note" id="faqEmpty" hidden>Keine passende Frage gefunden. Versuch ein anderes Stichwort.</p>
+        </div>
+
+        <div class="quiz" id="quiz">
+          <div class="quiz__head">
+            <h3>Teste dein Rentenwissen</h3>
+            <p id="quizProgress">Frage 1 von 5</p>
+          </div>
+          <div id="quizBody"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer" id="quellen">
+    <div class="wrap">
+      <div class="footer__grid">
+        <div>
+          <p class="brand brand--footer"><span class="brand__mark" aria-hidden="true"></span>Rente? Betrifft dich.</p>
+          <p>Ein Schulprojekt im Rahmen von econo=me 2026/27 „Rente gut, alles gut?“ – erstellt von Schülerinnen und Schülern des Sowi-Zusatzkurses (Q2).</p>
+          <p class="note">Stand der Informationen: 16. Dezember 2026. Alle Angaben ohne Gewähr, keine Anlage- oder Rentenberatung.</p>
+        </div>
+        <div>
+          <h2 class="footer__h">Unsere Fachdossiers und das Interview</h2>
+          <ol class="sources" id="sourcesOwn"></ol>
+          <h2 class="footer__h footer__h--2">Weitere Quellen</h2>
+          <ol class="sources" id="sources"></ol>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data/umfrage.js"></script>
+  <script src="data/zeitstrahl.js"></script>
+  <script src="data/inhalte.js"></script>
+  <script src="data/interview.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
