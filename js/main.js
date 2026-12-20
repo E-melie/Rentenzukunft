@@ -778,7 +778,7 @@
     function render() {
       if (i >= Q.length) {
         $("#quizProgress").textContent = "Geschafft";
-        const txt = score === Q.length ? "Alles richtig – du weißt mehr über die Rente als die meisten." : score >= 3 ? "Gut! Ein paar Details findest du oben im Zeitstrahl." : "Kein Problem – genau dafür gibt es diese Seite. Schau dir den Zeitstrahl an und versuch es nochmal.";
+        const txt = score === Q.length ? "Alles richtig – du weißt mehr über die Rente als die meisten." : score >= Math.ceil(Q.length * 0.6) ? "Gut! Die Details zu den anderen Fragen findest du in den Kapiteln oben." : "Kein Problem – genau dafür gibt es diese Seite. Schau dir den Zeitstrahl an und versuch es nochmal.";
         body.innerHTML = `<p class="quiz__score">${score}/${Q.length}</p><p>${txt}</p><button class="btn" type="button" id="quizAgain">Quiz neu starten</button>`;
         $("#quizAgain").addEventListener("click", () => { i = 0; score = 0; render(); });
         return;

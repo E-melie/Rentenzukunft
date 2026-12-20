@@ -31,12 +31,35 @@ window.FAQ = [
   { frage: "Wann sollte ich mit privater Vorsorge anfangen?", antwort: "Je früher, desto mehr Zeit hat der Zinseszins. Probier im Rechner auf dieser Seite aus, was ein späterer Start ausmacht. Unser Interviewpartner rät: erst Überblick über Einnahmen und Ausgaben, eine Rücklage aufbauen, dann einen kleinen regelmäßigen Betrag sparen. Das ist keine Anlageberatung – informier dich vorher gut, z. B. bei der Verbraucherzentrale." }
 ];
 
+// Quiz: Fragen zu allen Kapiteln der Seite, ausgewählt nach dem, was für junge Menschen wichtig ist
 window.QUIZ = [
-  { frage: "Ab welchem Alter gab es 1891 die erste gesetzliche Altersrente?", optionen: ["60", "65", "70", "75"], richtig: 2, erklaerung: "Bismarcks Rente gab es ab 70 – die meisten Arbeiter erreichten dieses Alter nicht." },
-  { frage: "Was bedeutet Umlageverfahren?", optionen: ["Jeder spart für sich selbst an", "Die Beiträge von heute zahlen die Renten von heute", "Der Staat zahlt alle Renten aus Steuern", "Das Geld wird komplett in Aktien angelegt"], richtig: 1, erklaerung: "Seit 1957 finanzieren die Arbeitenden direkt die aktuellen Renten – der Generationenvertrag." },
-  { frage: "Wie viele Beitragszahlende kamen 1962 auf einen Altersrentner?", optionen: ["Zwei", "Vier", "Sechs", "Zehn"], richtig: 2, erklaerung: "1962 waren es sechs, heute sind es rund zwei." },
-  { frage: "Rentenniveau 48 % heißt …", optionen: ["Ich bekomme 48 % meines letzten Gehalts", "Eine Modellrente liegt bei 48 % des Durchschnittslohns", "48 % der Rentner sind arm", "Der Beitrag liegt bei 48 %"], richtig: 1, erklaerung: "Das Rentenniveau ist eine Rechengröße mit einer Modellrente nach 45 Jahren Durchschnittsverdienst." },
-  { frage: "Wie hoch ist der Rentenbeitrag 2026?", optionen: ["9,3 %", "14,6 %", "18,6 %", "22 %"], richtig: 2, erklaerung: "18,6 % vom Bruttolohn – die Hälfte davon (9,3 %) zahlst du selbst." }
+  { frage: "Du startest deinen ersten Job. Wie viel von deinem Bruttolohn geht in die gesetzliche Rentenversicherung?",
+    optionen: ["9,3 % – und das zahlst du komplett allein", "18,6 % – die Hälfte davon zahlt dein Arbeitgeber", "18,6 % – und das zahlst du komplett allein", "25 % – der Staat übernimmt die Hälfte"],
+    richtig: 1, erklaerung: "2026 sind es 18,6 %. Du zahlst 9,3 %, dein Arbeitgeber die andere Hälfte. Das gilt auch schon in der Ausbildung." },
+  { frage: "Was passiert mit dem Geld, das du in die gesetzliche Rente einzahlst?",
+    optionen: ["Es wird für dich persönlich angespart", "Es wird komplett in Aktien angelegt", "Es bezahlt direkt die Renten der heutigen Rentnerinnen und Rentner", "Es geht in den allgemeinen Staatshaushalt"],
+    richtig: 2, erklaerung: "Das ist das Umlageverfahren, der Generationenvertrag seit 1957: Später zahlt die nächste Generation deine Rente." },
+  { frage: "Warum gerät der Generationenvertrag unter Druck?",
+    optionen: ["Weil die Renten jedes Jahr halbiert werden", "Weil 1962 sechs Beitragszahlende auf einen Rentner kamen – heute sind es nur noch rund zwei", "Weil junge Menschen keine Beiträge mehr zahlen müssen", "Weil es seit 2020 keine Rentenerhöhungen mehr gibt"],
+    richtig: 1, erklaerung: "Wir leben länger und es werden weniger Kinder geboren. Bis 2050 könnten es nur noch 1,3 Beitragszahlende pro Rentner sein." },
+  { frage: "Das Rentenniveau liegt bis 2031 bei 48 %. Was heißt das für dich?",
+    optionen: ["Du bekommst später 48 % deines letzten Gehalts", "Eine Modellrente nach 45 Jahren Durchschnittslohn liegt bei 48 % des heutigen Durchschnittslohns", "48 % aller Rentner sind arm", "Du darfst ab 48 in Rente gehen"],
+    richtig: 1, erklaerung: "Das Rentenniveau ist eine Rechengröße. Wie viel Rente du persönlich bekommst, hängt von deinen eigenen Beitragsjahren und deinem Verdienst ab." },
+  { frage: "Was planen Rentenkommission und Koalition für das Rentenalter nach 2031?",
+    optionen: ["Es bleibt für immer bei 67", "Alle dürfen wieder mit 63 in Rente", "Es steigt mit der Lebenserwartung: Gewonnene Lebenszeit wird 2:1 auf Arbeit und Rente aufgeteilt", "Ab 2032 gilt sofort die Rente mit 70"],
+    richtig: 2, erklaerung: "Ein Jahr mehr Lebenserwartung hieße: acht Monate länger arbeiten, vier Monate länger Rente. Beschlossen ist das noch nicht – das Kabinett entscheidet 2027." },
+  { frage: "Du sparst 50 € im Monat bei 5 % Rendite bis 67. Was bringt es, mit 18 statt mit 28 anzufangen?",
+    optionen: ["Ungefähr 6.000 € mehr – genau das, was du zusätzlich einzahlst", "Rund 52.000 € mehr, obwohl du nur 6.000 € mehr einzahlst", "Gar nichts, die Rendite ist ja gleich", "Es lohnt sich erst ab 500 € im Monat"],
+    richtig: 1, erklaerung: "Das ist der Zinseszins: Erträge bringen selbst wieder Erträge. Probier es im Rechner aus – Zeit ist beim Sparen der größte Hebel." },
+  { frage: "Ab 2027 gibt es das Altersvorsorgedepot. Was bekommst du, wenn du vor deinem 25. Geburtstag abschließt?",
+    optionen: ["Einmalig 200 € Bonus vom Staat", "Eine Garantie auf alle Einzahlungen", "Die Auszahlung schon ab 55", "Die doppelte Grundzulage für immer"],
+    richtig: 0, erklaerung: "Dazu kommen die Zulagen: 50 % auf die ersten 360 € im Jahr, 25 % auf alles bis 1.800 €. Ausgezahlt wird frühestens mit 65." },
+  { frage: "Wer bekommt die Frühstart-Rente?",
+    optionen: ["Alle unter 18 – also auch ihr", "Kinder ab Geburtsjahrgang 2020: 10 € im Monat vom 6. bis zum 18. Geburtstag", "Nur Kinder aus Familien mit wenig Geld", "Alle, die eine Ausbildung beginnen"],
+    richtig: 1, erklaerung: "Ältere Jahrgänge gehen leer aus – einer der Hauptkritikpunkte im Fachdossier." },
+  { frage: "Was hat unsere Umfrage unter 81 jungen Menschen ergeben?",
+    optionen: ["Die meisten verlassen sich voll auf die gesetzliche Rente", "59 % geben der gesetzlichen Rente höchstens 3 von 10 Punkten Zuversicht", "Fast niemand weiß, was ETFs sind", "Alle rechnen damit, mit 63 in Rente zu gehen"],
+    richtig: 1, erklaerung: "Im Schnitt lag die Zuversicht bei 3,5 von 10. Gleichzeitig wissen 64 %, was ETFs und Aktien sind." }
 ];
 
 window.QUELLEN = [
@@ -59,9 +82,9 @@ window.QUELLEN = [
   { nr: 17, titel: "Deutscher Bundestag: Bundestag beschließt die Frühstartrente (16.10.2026)", url: "https://www.bundestag.de/dokumente/textarchiv/2026/kw42-de-fruehstartrente-1223624" },
   { nr: 18, titel: "Deutsche Rentenversicherung Rheinland: 65 Jahre Rentenreform von 1957", url: "https://www.deutsche-rentenversicherung.de/Rheinland/DE/Presse/Pressemitteilungen/2022/220120_65_jahre_rentenreform.html" },
   { nr: 19, eigen: true, titel: "Fachdossier „Das Altersvorsorgedepot“, Nele Clever (Q2), Stand 9.11.2026 (PDF)", url: "dossiers/Fachdossier-Altersvorsorgedepot.pdf" },
-  { nr: 20, eigen: true, titel: "Fachdossier „Die Kapitalrente“ (Q2), Stand 8.11.2026 (PDF)", url: "dossiers/Fachdossier-Kapitalrente.pdf" },
+  { nr: 20, eigen: true, titel: "Fachdossier „Die Kapitalrente“, Frieda Pilz (Q2), Stand 8.11.2026 (PDF)", url: "dossiers/Fachdossier-Kapitalrente.pdf" },
   { nr: 21, eigen: true, titel: "Fachdossier „Das Rentenalter an die Lebenserwartung koppeln“, Sarah Tang (Q2), Stand 12.11.2026 (PDF)", url: "dossiers/Fachdossier-Rentenalter-Lebenserwartung.pdf" },
-  { nr: 22, eigen: true, titel: "Interview zur Altersvorsorge mit einem Vermögensberater, geführt von Frieda (Q2), Stand 7.12.2026", url: "" },
+  { nr: 22, eigen: true, titel: "Interview zur Altersvorsorge mit einem Vermögensberater, geführt von Frieda Pilz (Q2), Stand 7.12.2026", url: "" },
   { nr: 23, eigen: true, titel: "Eigene Umfrage unter 81 jungen Menschen, Dezember 2026 (Rohdaten als CSV)", url: "data/umfrage.csv" },
   { nr: 24, titel: "ZEIT ONLINE: So viel Rente beziehen die Deutschen – Auswertung der Nettorenten 2022 (Daten: Deutsche Rentenversicherung), abgerufen 14.12.2026", url: "" },
   { nr: 25, titel: "ZDFheute: Schwarz-rote Koalition verschiebt Rentenreform auf 2027 (08.12.2026)", url: "https://www.zdfheute.de/politik/deutschland/rente-reform-verschoben-schwarz-rote-koalition-100.html" }

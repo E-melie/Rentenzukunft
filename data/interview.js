@@ -1,16 +1,16 @@
 // Interview (Q&A) zur Altersvorsorge
-// Geführt von Frieda (Q2) mit einem Vermögensberater, Stand 7. Dezember 2026.
+// Geführt von Frieda Pilz (Q2) mit einem Vermögensberater, Stand 7. Dezember 2026.
 // Jede Antwort ist eine Liste von Absätzen. Persönliche Einschätzungen des Beraters sind keine Anlageberatung.
 window.INTERVIEW = {
   gast: "einem Vermögensberater",
   rolle: "Vermögensberater",
-  fuehrung: "Frieda (Q2)",
+  fuehrung: "Frieda Pilz (Q2)",
   datum: "7. Dezember 2026",
   intro: "Was sagt jemand, der täglich Menschen bei ihren Finanzen berät? Wir haben einem Vermögensberater 13 Fragen gestellt – von „Ab wann sollte ich mich kümmern?“ bis zur Frühstart-Rente.",
   hinweis: "Die Antworten dienen der allgemeinen Information. Sie sind keine individuelle Anlage-, Versicherungs-, Rechts- oder Steuerberatung und keine Empfehlung für ein bestimmtes Produkt.",
   fragen: [
     {
-      frage: "Was machst du beruflich und was gehört zu deinen Aufgaben?",
+      frage: "Was machen Sie beruflich und was gehört zu Ihren Aufgaben?",
       antwort: [
         "Ich arbeite als Vermögensberater. Ich unterstütze Menschen dabei, ihre finanzielle Situation zu ordnen, wichtige Risiken abzusichern und Geld für ihre Ziele und das Alter zurückzulegen. Dazu gehören Gespräche über Einkommen, Ausgaben, bestehende Verträge und Zukunftspläne.",
         "Darauf aufbauend erarbeite ich passende Strategien und überprüfe mit meinen Kunden regelmäßig, ob die Lösungen noch zu ihren Zielen, ihrer Situation und ihren Möglichkeiten passen."
@@ -31,7 +31,7 @@ window.INTERVIEW = {
       ]
     },
     {
-      frage: "Wie findest du den Stichtag 2020? Ist es fair, dass ältere Kinder bei der Frühstart-Rente leer ausgehen?",
+      frage: "Wie finden Sie den Stichtag 2020? Ist es fair, dass ältere Kinder bei der Frühstart-Rente leer ausgehen?",
       antwort: [
         "Die Frühstart-Rente beginnt mit dem Geburtsjahrgang 2020; früher geborene Kinder erhalten diese Förderung nicht. Als Begründung nennt das Finanzministerium unter anderem eine gleich lange Förderung von zwölf Jahren.",
         "Ich kann nachvollziehen, dass ein neues Programm einen Anfang braucht. Aus Sicht älterer Kinder empfinde ich die Grenze trotzdem als unbefriedigend, weil auch sie Unterstützung brauchen. Fairer fände ich eine Übergangslösung, etwa einen kleineren Startbetrag für ältere Jahrgänge."
@@ -53,14 +53,14 @@ window.INTERVIEW = {
       ]
     },
     {
-      frage: "Welche Form würdest du empfehlen: freies, gesteuertes oder Standarddepot?",
+      frage: "Welche Form würden Sie empfehlen: freies, gesteuertes oder Standarddepot?",
       antwort: [
         "Das Standarddepot ist ein besonders geregeltes Altersvorsorgedepot mit Voreinstellungen und einer späteren Risikoreduzierung; die Effektivkosten sind auf 1,0 Prozent pro Jahr begrenzt. „Frei“ und „gesteuert“ bezeichnen die eigene Auswahl beziehungsweise eine betreute Anlage.",
         "Pauschal kann ich hier keine Empfehlung aussprechen. Bei mir steht an erster Stelle, die Situation festzustellen. Erst dann wird die Strategie festgelegt – und damit das passende Produkt für das Ziel."
       ]
     },
     {
-      frage: "Wie bewertest du die Kopplung des Rentenalters an die Lebenserwartung?",
+      frage: "Wie bewerten Sie die Kopplung des Rentenalters an die Lebenserwartung?",
       antwort: [
         "Die Kommission schlägt vor, zusätzliche Lebenserwartung nach 2031 im Verhältnis zwei zu eins auf längere Erwerbszeit und längere Rentenzeit aufzuteilen. Das ist noch kein geltendes Recht.",
         "Ich halte es grundsätzlich für nachvollziehbar, bei längerer Lebenserwartung auch über eine längere Erwerbsphase zu sprechen. Eine pauschale Lösung ist mir aber zu undifferenziert: Ein körperlich schwerer Beruf lässt sich nicht mit jeder Bürotätigkeit vergleichen. Ich unterstütze flexible Übergänge und einen verlässlichen Schutz für gesundheitlich belastete Menschen."
@@ -88,14 +88,14 @@ window.INTERVIEW = {
       ]
     },
     {
-      frage: "Was rätst du deinen Kunden? Welche Formen der Altersvorsorge findest du am sinnvollsten?",
+      frage: "Was raten Sie Ihren Kunden? Welche Formen der Altersvorsorge finden Sie am sinnvollsten?",
       antwort: [
         "Mein Grundsatz ist, mehrere passende Bausteine zu kombinieren. Die gesetzliche Rente beziehungsweise Pension bildet die Grundlage. Dazu vergleiche ich betriebliche Angebote mit attraktivem Arbeitgeberzuschuss und eine private Ergänzung – etwa einen breit gestreuten Fonds- oder ETF-Sparplan oder eine Rentenversicherung, die ein lebenslanges Einkommen absichert.",
         "Entscheidend sind für mich Gesamtkosten, Flexibilität, Fördermöglichkeiten und das persönliche Sicherheitsbedürfnis. Eine pauschal beste Lösung für jeden gibt es nicht."
       ]
     },
     {
-      frage: "Was empfiehlst du jungen Menschen, die gerade ihr erstes eigenes Geld verdienen?",
+      frage: "Was empfehlen Sie jungen Menschen, die gerade ihr erstes eigenes Geld verdienen?",
       antwort: [
         "Zuerst einen Überblick über Einnahmen und Ausgaben schaffen, teure Schulden abbauen und eine Rücklage aufbauen. Auch die Absicherung großer Risiken, etwa durch eine Privathaftpflicht und gegebenenfalls Berufsunfähigkeitsschutz, prüfe ich früh.",
         "Danach kann ein kleiner, regelmäßiger Sparbetrag fürs Alter folgen – zum Beispiel ein günstiger, breit gestreuter ETF-Sparplan oder passende betriebliche und geförderte Angebote. Geld für baldige Ausgaben wie Führerschein oder Umzug sollte erreichbar bleiben. Mit steigendem Einkommen die Sparrate schrittweise erhöhen.",

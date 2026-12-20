@@ -121,7 +121,7 @@ window.DOSSIERS = [
     id: "kapitalrente",
     titel: "Die Kapitalrente",
     frage: "Ein Teil der Rente vom Aktienmarkt – Pflicht für alle?",
-    autorin: "",
+    autorin: "Frieda Pilz",
     stand: "8. November 2026",
     status: "Empfohlen von der Rentenkommission – Gesetz noch offen, Start 2028 geplant",
     pdf: { datei: "dossiers/Fachdossier-Kapitalrente.pdf", groesse: "43 KB" },
