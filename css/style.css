@@ -464,7 +464,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); height: 28px; }
 
 .overview { padding: 0 0 clamp(3rem, 2rem + 3vw, 5rem); }
 .overview__title { font-size: var(--step-2); margin-bottom: 1rem; }
-.overview__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius-m); overflow: hidden; }
+.overview__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius-m); overflow: hidden; }
 .overview__list a { display: grid; grid-template-columns: 30px 1fr; column-gap: .8rem; row-gap: .15rem; align-items: center; padding: 1.1rem 1.2rem; background: var(--paper); text-decoration: none; color: var(--ink); height: 100%; transition: background .2s; }
 .overview__list a:hover { background: #fff; }
 .overview__list strong { font-family: var(--font-display); font-size: var(--step-1); }
@@ -580,3 +580,12 @@ input[type="range"] { width: 100%; accent-color: var(--accent); height: 28px; }
 /* Cormorant zeigt sonst Mediävalziffern – für Zahlen und Daten lieber Versalziffern */
 body, body * { font-feature-settings: "lnum" 1; }
 @media (max-width: 560px) { .verdict__fazit { font-size: var(--step-1); } }
+
+
+/* ---------- Gesamturteil ---------- */
+#urteil .section__head { max-width: 900px; }
+.final { max-width: 70ch; }
+.final p { font-size: 1.1rem; line-height: 1.8; }
+@media (max-width: 1020px) { .overview__list { grid-template-columns: repeat(2, 1fr); } }
+.overview__list li:last-child { grid-column: span 2; }
+@media (max-width: 560px) { .overview__list li:last-child { grid-column: auto; } }
